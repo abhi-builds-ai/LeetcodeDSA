@@ -6,6 +6,7 @@ public:
         for(int i = 0; i<numRows; i++) {
             
             result[i] = vector<int>(i+1, 1);
+            //res[i].resize(i+1,1);
             
             for(int j = 1; j < i; j++) {
                 
