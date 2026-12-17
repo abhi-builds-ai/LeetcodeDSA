@@ -29,3 +29,5 @@ int kthSmallest(vector<vector<int>>& matrix, int k) {
     return low;
 }
 };
+
+//TC:O(logR X N)
