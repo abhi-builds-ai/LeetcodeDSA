@@ -48,22 +48,22 @@ public:
     vector<string> topKFrequent(vector<string>& words, int k) {
         unordered_map<string,int>mpp;
 
-        for(string word : words)
+        for(string word : words)  //TC:O(n)
         {
             mpp[word]++;
         }
 
         vector<pair<string,int>>v;
 
-        for(auto it : mpp)
+        for(auto it : mpp)  //TC:O(m)
         {
             v.push_back({it.first,it.second});
         }
 
-        sort(v.begin(),v.end(),cmp);
+        sort(v.begin(),v.end(),cmp);   //TC:mlogm (m is the unique noof words)
        
 
-        vector<string>ans;
+        vector<string>ans;  // SC:O(k)   k is the most frequent words
 
         for(int i =0;i<k;i++)
         {
@@ -73,3 +73,5 @@ public:
         return ans;
     }
 };
+
+
