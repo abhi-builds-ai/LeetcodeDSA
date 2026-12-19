@@ -14,17 +14,17 @@ public:
 
         // Initially insert all subarrays of length 1  
         for (int i = 0; i < n; i++) {     //we can heap to find subarray sum of an array
-            pq.push({nums[i], i});
+            pq.push({nums[i], i});  //nlogn
         }
 
         long long res = 0;
 
         // We need the first 'right' smallest subarray sums
-        for (int cnt = 1; cnt <= right; cnt++) {
+        for (int cnt = 1; cnt <= right; cnt++) {         //o(right)
 
-            auto p = pq.top();
-            pq.pop();
-
+            auto p = pq.top();                  //logn
+            pq.pop();                           //logn
+  
             int sum = p.first;
             int idx = p.second;
 
@@ -45,7 +45,7 @@ public:
     }
 };
 
-// TC: n2logn
+// TC: (n+right)logn  in worst case right is n(n+1)/2     therefore TC: inworst case is n2
 // SC: O(n)
 
 
