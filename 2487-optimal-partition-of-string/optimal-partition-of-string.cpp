@@ -1,23 +1,44 @@
+/*
 class Solution {
 public:
     int partitionString(string s) {
-        set<char>st;
-        int n = s.size();
-        int cnt = 1;
 
-        for(int i =0;i<s.size();i++)
-        {
-            if(st.find(s[i]) == st.end())
-            st.insert(s[i]);
-            else
-            {
+        unordered_set<char> st;
+        int count = 1;
+
+        for (char ch : s) {
+
+            if (st.count(ch)) {
+                count++;
                 st.clear();
-                
-                cnt++;
-                st.insert(s[i]);
-                
             }
+
+            st.insert(ch);
         }
-        return cnt;
+
+        return count;
+    }
+}; */
+
+class Solution {
+public:
+    int partitionString(string s) {
+
+        int mask = 0;
+        int count = 1;
+
+        for (char ch : s) {
+
+            int bit = ch - 'a';
+
+            if (mask & (1 << bit)) {
+                count++;
+                mask = 0;
+            }
+
+            mask |= (1 << bit);
+        }
+
+        return count;
     }
 };
