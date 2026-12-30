@@ -1,0 +1,55 @@
+
+/*
+class Solution {
+public:
+    unordered_set<string>st;
+    string ans = "";
+
+    void solve(string curr, int n)
+    {
+        if(!ans.empty())
+           return;
+           if(curr.size()== n)
+           {
+            if(!st.count(curr))
+            ans = curr;
+
+            return;
+           }
+
+           solve(curr + '0',n);
+           solve(curr + '1',n);
+    }
+    string findDifferentBinaryString(vector<string>& nums) {
+        int n  = nums.size();
+
+        for(string s : nums)
+        {
+            st.insert(s);
+        }
+
+        solve("",n);
+        return ans;
+    }
+};
+*/
+
+// Optimal code
+class Solution {
+public:
+    string findDifferentBinaryString(vector<string>& nums) {
+        string ans = "";
+
+        for(int i = 0;i< nums.size();i++)
+        {
+            if(nums[i][i] == '0')
+            ans += '1';
+            else
+            ans += '0';
+        }
+
+        return ans;
+    }
+};
+
+// Your algorithm deliberately makes sure that the answer differs from every input string at least at one position.
